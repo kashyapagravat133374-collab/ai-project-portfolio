@@ -62,8 +62,8 @@ const filterProjects = (category) => {
   let visibleCount = 0;
 
   projectCards.forEach((card) => {
-    const { category: cardCategory } = card.dataset;
-    const isVisible = category === 'all' || cardCategory === category;
+    const categories = (card.dataset.category || "").split(/\s+/);
+    const isVisible = category === "all" || categories.includes(category);
     card.hidden = !isVisible;
     if (isVisible) {
       visibleCount += 1;
