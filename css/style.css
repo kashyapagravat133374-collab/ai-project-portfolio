@@ -1,8 +1,8 @@
 /* =========================================================
    AI Project Portfolio — Kashyap Agravat
    Experiment 1, Intelligent Web Designing (01AL0501)
-   Light theme base. Dark theme tokens are added later
-   on the feature/dark-mode branch.
+   Light and dark theme tokens. The active theme is stored
+   in localStorage and applied as data-theme on <html>.
    ========================================================= */
 
 /* ---------- Reset & base ---------- */
@@ -43,11 +43,38 @@ html {
   --warm: #c45c26;
   --header: rgba(243, 239, 230, 0.92);
   --shadow: 0 16px 40px rgba(22, 27, 34, 0.08);
+  --on-accent: #f7f4ec;
   --radius: 16px;
+  color-scheme: light;
   --font: "Sora", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
   --space: clamp(1.25rem, 4vw, 2.5rem);
   --max: 1120px;
+}
+
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10141a;
+  --bg-alt: #151b22;
+  --surface: #1c232c;
+  --ink: #f0ece4;
+  --ink-muted: #b3ada3;
+  --line: #2c3340;
+  --accent: #5ee0d6;
+  --accent-hover: #8ff0e8;
+  --accent-soft: #163330;
+  --warm: #f0a056;
+  --header: rgba(16, 20, 26, 0.92);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --on-accent: #06201e;
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(1200px 420px at 10% -10%, rgba(94, 224, 214, 0.09), transparent 50%),
+    radial-gradient(900px 380px at 100% 0%, rgba(240, 160, 86, 0.08), transparent 45%),
+    var(--bg);
 }
 
 body {
@@ -104,14 +131,14 @@ code {
   top: -4rem;
   z-index: 200;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   padding: 0.6rem 1rem;
   border-radius: 8px;
 }
 
 .skip-link:focus {
   top: 1rem;
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* ---------- Header & navigation ---------- */
@@ -152,7 +179,7 @@ code {
   height: 2.35rem;
   border-radius: 8px;
   background: var(--accent);
-  color: #f4f1ea;
+  color: var(--on-accent);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -190,6 +217,32 @@ code {
   align-items: center;
   gap: 0.4rem;
 }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
 
 .nav-toggle {
   display: none;
@@ -245,12 +298,12 @@ code {
 
 .btn-primary {
   background: var(--accent);
-  color: #f7f4ec;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  color: #f7f4ec;
+  color: var(--on-accent);
 }
 
 .btn-ghost {
@@ -545,7 +598,7 @@ code {
 .filter-btn:hover,
 .filter-btn.is-active {
   background: var(--accent);
-  color: #f7f4ec;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
