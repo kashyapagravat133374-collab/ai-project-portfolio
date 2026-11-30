@@ -1,8 +1,35 @@
 /**
  * AI Project Portfolio — Experiment 1
  * Intelligent Web Designing (01AL0501)
- * Vanilla JavaScript (ES6+): mobile navigation and project filters.
+ * Vanilla JavaScript (ES6+): mobile navigation, project filters,
+ * and a dark/light theme stored in localStorage.
  */
+
+
+const THEME_KEY = "portfolio-theme";
+const themeToggle = document.querySelector("#theme-toggle");
+
+const getPreferredTheme = () => {
+  const stored = localStorage.getItem(THEME_KEY);
+  if (stored === "light" || stored === "dark") {
+    return stored;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem(THEME_KEY, theme);
+  const nextMode = theme === "light" ? "dark" : "light";
+  themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
+};
+
+applyTheme(getPreferredTheme());
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(current === "light" ? "dark" : "light");
+});
 
 const navToggle = document.querySelector('#nav-toggle');
 const siteNav = document.querySelector('#site-nav');
