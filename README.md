@@ -104,7 +104,7 @@ git push -u origin main
 4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 5. Set the branch to `main` and the folder to `/ (root)`, then click **Save**.
 
-This repository was not pushed from the lab machine as part of this write-up. Preview the screenshots first, then push when you are ready.
+This repository is published on GitHub and hosted with GitHub Pages at https://kashyapagravat133374-collab.github.io/ai-project-portfolio/
 
 ## Technologies
 
