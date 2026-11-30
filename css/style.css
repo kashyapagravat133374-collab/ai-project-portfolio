@@ -447,6 +447,15 @@ code {
 }
 
 /* ---------- Sections ---------- */
+.section,
+#home,
+#about,
+#skills,
+#projects,
+#contact {
+  scroll-margin-top: 5.25rem;
+}
+
 .section {
   padding: clamp(3rem, 7vw, 5rem) 0;
 }
@@ -738,6 +747,10 @@ code {
 }
 
 @media (max-width: 720px) {
+  .header-actions {
+    margin-left: auto;
+  }
+
   .nav-toggle {
     display: flex;
   }
