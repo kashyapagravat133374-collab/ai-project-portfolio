@@ -7,19 +7,22 @@
   <title>Kashyap Agravat | AI/ML Engineer &amp; Research Student</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B5F5A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23F4F1EA'%3EKA%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='url(%23g)' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='12' font-weight='700' fill='%23E8EEF8'%3EKA%3C/text%3E%3C/svg%3E">
   <script>
-    /* Apply stored or system theme before CSS paints, to avoid a flash. */
+    /* Apply stored or system theme before CSS paints, to avoid a flash. Dark is the designed default. */
     (() => {
       const key = "portfolio-theme";
-      let theme = "light";
+      let theme = "dark";
       try {
         const stored = localStorage.getItem(key);
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        theme = stored || (prefersDark ? "dark" : "light");
+        if (stored === "light" || stored === "dark") {
+          theme = stored;
+        } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
       } catch (error) {
-        theme = "light";
+        theme = "dark";
       }
       document.documentElement.setAttribute("data-theme", theme);
     })();
@@ -28,6 +31,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -41,13 +45,14 @@
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
           <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
           </svg>
@@ -67,13 +72,20 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas id="net-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">He/Him &middot; Rajkot, Gujarat, India</p>
+          <p class="eyebrow">He/Him · Rajkot, Gujarat, India</p>
           <h1 id="hero-title">
-            <span class="hero-kicker">AI/ML Engineer | Research Student</span>
             <span class="hero-display">Kashyap Agravat</span>
           </h1>
+          <p class="hero-role">
+            <span class="sr-only">Roles: AI/ML Engineer, Research Student, Head of Artificial Intelligence at DeoDap, and Undergraduate AI Researcher.</span>
+            <span class="hero-role-visual" aria-hidden="true">
+              <span id="typed-role">AI/ML Engineer</span><span class="caret"></span>
+            </span>
+          </p>
           <p class="hero-lead">
             Highly motivated AI/ML undergraduate (Semester 4) with a strong interest in
             machine learning, data-driven research, and real-world problem solving.
@@ -86,11 +98,12 @@
           </div>
         </div>
 
-        <aside class="hero-panel hero-profile" aria-label="Profile summary">
+        <aside class="hero-panel" aria-label="Profile summary">
           <div class="avatar" aria-hidden="true">
+            <span class="avatar-ring"></span>
             <span class="avatar-initials">KA</span>
           </div>
-          <p class="panel-label">Personal information</p>
+          <p class="panel-label">Profile</p>
           <h2 class="panel-title">Kashyap Agravat</h2>
           <dl class="panel-meta">
             <div>
@@ -120,13 +133,13 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <header class="section-head">
-          <p class="section-index">01 / About</p>
+        <header class="section-head" data-reveal>
+          <p class="section-index">01 // About</p>
           <h2 id="about-title">Personal information</h2>
         </header>
 
         <div class="about-grid">
-          <div class="about-prose">
+          <div class="about-prose" data-reveal>
             <p>
               I am <strong>Kashyap Agravat</strong>, an AI/ML undergraduate at
               <strong>Marwadi University</strong>, pursuing a B.S. in Artificial Intelligence
@@ -148,7 +161,7 @@
             </p>
           </div>
 
-          <div class="about-facts">
+          <div class="about-facts glass-card" data-reveal>
             <h3 class="facts-title">At a glance</h3>
             <dl class="facts-list">
               <div>
@@ -177,15 +190,15 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <header class="section-head">
-          <p class="section-index">02 / Experience &amp; education</p>
+        <header class="section-head" data-reveal>
+          <p class="section-index">02 // Experience &amp; education</p>
           <h2 id="experience-title">Where I work and study</h2>
         </header>
 
         <div class="timeline-grid">
-          <div>
+          <div data-reveal>
             <h3 class="timeline-heading">Experience</h3>
             <ol class="timeline">
               <li class="timeline-item">
@@ -193,16 +206,16 @@
                 <p class="timeline-note">An e-commerce company</p>
                 <div class="role">
                   <h4>Advisor, Business Development</h4>
-                  <p class="timeline-meta">Sep 2026–Present &middot; Ahmedabad (Hybrid)</p>
+                  <p class="timeline-meta">Sep 2026–Present · Ahmedabad (Hybrid)</p>
                 </div>
                 <div class="role">
                   <h4>Head of Artificial Intelligence</h4>
-                  <p class="timeline-meta">Jul 2026–Present &middot; Rajkot (On-site)</p>
+                  <p class="timeline-meta">Jul 2026–Present · Rajkot (On-site)</p>
                   <p>Leads AI and logistics technology at DeoDap.</p>
                 </div>
                 <div class="role">
                   <h4>AI Intern (R&amp;D)</h4>
-                  <p class="timeline-meta">Apr 2026–Jun 2026 &middot; Rajkot</p>
+                  <p class="timeline-meta">Apr 2026–Jun 2026 · Rajkot</p>
                   <p>R&amp;D internship building ML and generative AI prototypes for e-commerce.</p>
                 </div>
               </li>
@@ -223,14 +236,14 @@
             </ol>
           </div>
 
-          <div>
+          <div data-reveal>
             <h3 class="timeline-heading">Education</h3>
             <ol class="timeline">
               <li class="timeline-item">
                 <p class="timeline-org">Marwadi University</p>
                 <div class="role">
                   <h4>B.S. Artificial Intelligence &amp; Machine Learning</h4>
-                  <p class="timeline-meta">2024–2028 &middot; Machine Learning &amp; Data Science</p>
+                  <p class="timeline-meta">2024–2028 · Machine Learning &amp; Data Science</p>
                   <p>Undergraduate, Semester 4.</p>
                 </div>
                 <div class="role">
@@ -246,18 +259,18 @@
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <header class="section-head">
-          <p class="section-index">03 / AI projects</p>
-          <h2 id="projects-title">Projects, research and patent</h2>
+        <header class="section-head" data-reveal>
+          <p class="section-index">03 // AI projects</p>
+          <h2 id="projects-title">Selected work</h2>
           <p class="section-intro">
-            Four applied projects, two research efforts, and one published patent application.
-            The Smart Traffic Signal work appears as a single card because it is both a
-            computer-vision project and a research study in the testing phase.
-            Use the filters to view items by category.
+            Applied machine learning and computer-vision projects, together with research
+            and a published patent application. The Smart Traffic Signal work appears as
+            a single card because it is both a computer-vision project and a research study
+            in the testing phase. Use the filters to view items by category.
           </p>
         </header>
 
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <div class="filter-bar" role="group" aria-label="Filter projects by category" data-reveal>
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML</button>
           <button class="filter-btn" type="button" data-filter="vision" aria-pressed="false">Computer Vision</button>
@@ -265,40 +278,86 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-category="ml">
-            <p class="project-tag">ML</p>
+          <article class="project-card glass-card" data-category="ml" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">ML</span>
+            </div>
             <h3>Adaptive ML Framework for Business Optimisation</h3>
-            <p>Ensemble models (Random Forest, XGBoost) for predictive analysis; an automated retraining pipeline for model drift; and SHAP explainability (XAI).</p>
+            <p>Ensemble models (Random Forest, XGBoost) for predictive analysis, with an automated retraining pipeline for model drift and SHAP explainability (XAI).</p>
+            <p class="project-impact">Includes an automated retraining pipeline for model drift.</p>
+            <ul class="tech-tags" aria-label="Techniques used">
+              <li>Random Forest</li>
+              <li>XGBoost</li>
+              <li>SHAP</li>
+            </ul>
           </article>
 
-          <article class="project-card" data-category="ml vision research">
-            <p class="project-tag">Computer Vision &middot; ML &middot; Research</p>
+          <article class="project-card glass-card" data-category="ml vision research" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">Computer Vision</span>
+              <span class="chip">ML</span>
+              <span class="chip">Research</span>
+            </div>
             <h3>Smart Traffic Signal Control System</h3>
-            <p>Traffic flow prediction for adaptive signal control, with vehicle detection and classification using computer vision, at smart-city scale. Machine-learning-based traffic prediction, vehicle classification logic and simulated scenarios. Testing phase; publication planned.</p>
+            <p>Traffic flow prediction for adaptive signal control, with vehicle detection and classification using computer vision, at smart-city scale. Machine-learning-based traffic prediction, vehicle classification logic and simulated scenarios.</p>
+            <p class="project-impact">Testing phase; publication planned.</p>
+            <ul class="tech-tags" aria-label="Techniques used">
+              <li>Computer Vision</li>
+              <li>Traffic prediction</li>
+              <li>Simulation</li>
+            </ul>
           </article>
 
-          <article class="project-card" data-category="ml">
-            <p class="project-tag">ML</p>
+          <article class="project-card glass-card" data-category="ml" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">ML</span>
+            </div>
             <h3>Radar-Based Object Detection System</h3>
             <p>Pattern-based object detection from radar signal data, with iterative scan optimization and real-time classification and response logic.</p>
+            <ul class="tech-tags" aria-label="Techniques used">
+              <li>Radar signals</li>
+              <li>Real-time classification</li>
+            </ul>
           </article>
 
-          <article class="project-card" data-category="vision">
-            <p class="project-tag">Computer Vision</p>
+          <article class="project-card glass-card" data-category="vision" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">Computer Vision</span>
+            </div>
             <h3>Real-Time Object Detection using OpenCV</h3>
             <p>OpenCV with pre-trained models for live webcam detection and bounding-box visualization.</p>
+            <ul class="tech-tags" aria-label="Techniques used">
+              <li>OpenCV</li>
+              <li>Pre-trained models</li>
+            </ul>
           </article>
 
-          <article class="project-card" data-category="ml research">
-            <p class="project-tag">Research &middot; ML</p>
+          <article class="project-card glass-card" data-category="ml research" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">Research</span>
+              <span class="chip">ML</span>
+            </div>
             <h3>Oral Cancer Prediction using Tobacco Data</h3>
-            <p>Analysed the correlation between tobacco consumption and oral cancer prevalence in Gujarat; processed public health datasets with statistical techniques; and developed an initial ML-based predictive approach for risk estimation. Publication under review.</p>
+            <p>Analysed the correlation between tobacco consumption and oral cancer prevalence in Gujarat; processed public health datasets with statistical techniques; and developed an initial ML-based predictive approach for risk estimation.</p>
+            <p class="project-impact">Publication under review.</p>
+            <ul class="tech-tags" aria-label="Techniques used">
+              <li>Statistical analysis</li>
+              <li>Public health data</li>
+              <li>Machine learning</li>
+            </ul>
           </article>
 
-          <article class="project-card" data-category="research">
-            <p class="project-tag">Research &middot; Patent</p>
+          <article class="project-card glass-card" data-category="research" data-reveal>
+            <div class="project-tags" aria-label="Categories">
+              <span class="chip">Research</span>
+              <span class="chip">Patent</span>
+            </div>
             <h3>Waste Paper Recycling and Composite Sheet Manufacturing System</h3>
-            <p>Indian Patent Application No. 202521130293 A, published 06 Feb 2026.</p>
+            <p>Indian Patent Application No. 202521130293 A.</p>
+            <p class="project-impact">Published 06 Feb 2026.</p>
+            <ul class="tech-tags" aria-label="Status">
+              <li>Indian Patent Application</li>
+            </ul>
           </article>
         </div>
 
@@ -306,51 +365,82 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+    <section class="section" id="research" aria-labelledby="research-title">
       <div class="container">
-        <header class="section-head">
-          <p class="section-index">04 / Skills</p>
+        <header class="section-head" data-reveal>
+          <p class="section-index">04 // Research &amp; patent</p>
+          <h2 id="research-title">Research and patent</h2>
+          <p class="section-intro">
+            Two research efforts and one published Indian patent application, drawn from the same record as the project cards above.
+          </p>
+        </header>
+
+        <div class="highlight-grid">
+          <article class="highlight-card glass-card" data-reveal>
+            <p class="highlight-kicker">Research · Publication under review</p>
+            <h3>Oral Cancer Prediction using Tobacco Data</h3>
+            <p>Correlation analysis of tobacco consumption and oral cancer prevalence in Gujarat, using public health datasets, statistical techniques, and an initial ML-based approach to risk estimation.</p>
+          </article>
+          <article class="highlight-card glass-card" data-reveal>
+            <p class="highlight-kicker">Research · Testing phase · Publication planned</p>
+            <h3>Smart Traffic Signal Control System</h3>
+            <p>Machine-learning-based traffic prediction for adaptive signal optimisation, with vehicle classification logic and simulated scenarios.</p>
+          </article>
+          <article class="highlight-card highlight-card-feature glass-card" data-reveal>
+            <p class="highlight-kicker">Patent · Published 06 Feb 2026</p>
+            <h3>Waste Paper Recycling and Composite Sheet Manufacturing System</h3>
+            <p>Indian Patent Application No. <span class="mono">202521130293 A</span>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index">05 // Skills</p>
           <h2 id="skills-title">Technical skills</h2>
+          <p class="section-intro">Skills are grouped as they appear in the source record. No proficiency percentages are claimed.</p>
         </header>
 
         <div class="skill-groups">
-          <article class="skill-group">
+          <article class="skill-group glass-card" data-reveal>
             <h3>Programming</h3>
-            <ul>
+            <ul class="chip-list">
               <li>Python</li>
               <li>C++</li>
               <li>SQL</li>
             </ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-group glass-card" data-reveal>
             <h3>Machine learning</h3>
-            <ul>
+            <ul class="chip-list">
               <li>Supervised Learning</li>
               <li>Ensemble Models (Random Forest, XGBoost)</li>
               <li>Data Preprocessing</li>
               <li>Model Evaluation</li>
             </ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-group glass-card" data-reveal>
             <h3>Libraries &amp; tools</h3>
-            <ul>
+            <ul class="chip-list">
               <li>Pandas</li>
               <li>NumPy</li>
               <li>Scikit-learn</li>
               <li>Jupyter Notebook</li>
             </ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-group glass-card" data-reveal>
             <h3>Data &amp; analysis</h3>
-            <ul>
+            <ul class="chip-list">
               <li>Data Cleaning</li>
               <li>Feature Engineering</li>
               <li>Statistical Analysis</li>
             </ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-group glass-card" data-reveal>
             <h3>Generative AI &amp; systems</h3>
-            <ul>
+            <ul class="chip-list">
               <li>Generative AI</li>
               <li>Large Language Models (LLM)</li>
               <li>AI Agents</li>
@@ -360,16 +450,16 @@
           </article>
         </div>
 
-        <div class="certs" id="certifications">
+        <div class="certs" id="certifications" data-reveal>
           <h3>Certifications</h3>
-          <ul class="cert-list">
-            <li>Python for Data Science – IBM</li>
-            <li>Microsoft Certified: Azure Fundamentals</li>
-            <li>Build a Computer Vision App with Azure Cognitive Services – Microsoft</li>
-            <li>Develop NLP Solutions with Azure AI – Microsoft</li>
-            <li>Problem Solving using Computational Thinking – University of Michigan</li>
-            <li>Prompt Engineering for Everyone – Cognitive Class</li>
-            <li>Introduction to Large Language Models – Google Cloud</li>
+          <ul class="cert-grid">
+            <li class="glass-card">Python for Data Science – IBM</li>
+            <li class="glass-card">Microsoft Certified: Azure Fundamentals</li>
+            <li class="glass-card">Build a Computer Vision App with Azure Cognitive Services – Microsoft</li>
+            <li class="glass-card">Develop NLP Solutions with Azure AI – Microsoft</li>
+            <li class="glass-card">Problem Solving using Computational Thinking – University of Michigan</li>
+            <li class="glass-card">Prompt Engineering for Everyone – Cognitive Class</li>
+            <li class="glass-card">Introduction to Large Language Models – Google Cloud</li>
           </ul>
         </div>
       </div>
@@ -377,19 +467,23 @@
 
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
-        <header class="section-head">
-          <p class="section-index">05 / Contact</p>
+        <header class="section-head" data-reveal>
+          <p class="section-index">06 // Contact</p>
           <h2 id="contact-title">Get in touch</h2>
-          <p class="section-intro">
-            The best ways to reach me are email and LinkedIn.
-          </p>
+          <p class="section-intro">The best ways to reach me are email and LinkedIn.</p>
         </header>
 
-        <div class="contact-card">
+        <div class="contact-card glass-card" data-reveal>
           <p class="contact-label">Email</p>
-          <a class="contact-email" href="mailto:kagravat39@gmail.com">kagravat39@gmail.com</a>
+          <div class="contact-row">
+            <a class="contact-link" href="mailto:kagravat39@gmail.com">kagravat39@gmail.com</a>
+            <button class="copy-btn" id="copy-email" type="button" data-email="kagravat39@gmail.com">
+              Copy email
+            </button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
           <p class="contact-label">LinkedIn</p>
-          <a class="contact-email" href="https://www.linkedin.com/in/agravatkashyap">linkedin.com/in/agravatkashyap</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/agravatkashyap" rel="noopener noreferrer">linkedin.com/in/agravatkashyap</a>
         </div>
       </div>
     </section>
@@ -397,7 +491,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Kashyap Agravat. Rajkot, Gujarat, India.</p>
+      <div class="footer-copy">
+        <p>&copy; 2026 Kashyap Agravat. Rajkot, Gujarat, India.</p>
+        <p class="footer-course">Built for Intelligent Web Designing (01AL0501), Marwadi University.</p>
+      </div>
       <a href="#top">Back to top</a>
     </div>
   </footer>
